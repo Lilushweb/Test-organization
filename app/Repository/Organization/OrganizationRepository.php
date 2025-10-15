@@ -3,8 +3,8 @@
 namespace App\Repository\Organization;
 
 use App\Models\Organization;
+use App\Models\Activity;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Schema\Blueprint;
 
 class OrganizationRepository implements OrganizationRepositoryInterface
 {
@@ -23,5 +23,35 @@ class OrganizationRepository implements OrganizationRepositoryInterface
     public function searchByName(string $name): Collection
     {
         return Organization::where('name', 'ILIKE', "%{$name}%")->get();
+    }
+    public function searchByActivityName(string $activityName): Collection
+    {
+        $activity = Activity::where('name', $activityName)->first();
+
+        if (!$activity) {
+            return collect();
+        }
+
+        $activityIds = array_merge([$activity->id], $activity->allChildrenIds());
+
+        return Organization::whereHas('activities', function ($query) use ($activityIds) {
+            $query->whereIn('activities.id', $activityIds);
+        })->get();
+    }
+
+    public function getOrganizationsInRadius(float $lat, float $lng, float $radius): Collection
+    {
+        return Organization::select('organizations.*', 'buildings.latitude', 'buildings.longitude')
+            ->join('buildings', 'organizations.building_id', '=', 'buildings.id')
+            ->selectRaw("(6371 * acos(
+                cos(radians(?)) *
+                cos(radians(buildings.latitude)) *
+                cos(radians(buildings.longitude) - radians(?)) +
+                sin(radians(?)) *
+                sin(radians(buildings.latitude))
+            )) AS distance", [$lat, $lng, $lat])
+            ->having('distance', '<=', $radius)
+            ->orderBy('distance')
+            ->get();
     }
 }

@@ -29,4 +29,22 @@ interface OrganizationRepositoryInterface
      * @return Collection<Organization>
      */
     public function searchByName(string $name): Collection;
+
+    /**
+     * Поиск организаций по виду деятельности с учётом вложенных активностей
+     *
+     * @param string $activityName
+     * @return Collection<Organization>
+     */
+    public function searchByActivityName(string $activityName): Collection;
+
+    /**
+     * Получить организации в радиусе от точки (lat/lng)
+     *
+     * @param float $lat Широта центра
+     * @param float $lng Долгота центра
+     * @param float $radius Радиус в км
+     * @return Collection<Organization>
+     */
+    public function getOrganizationsInRadius(float $lat, float $lng, float $radius): Collection;
 }

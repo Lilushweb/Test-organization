@@ -6,6 +6,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @OA\Schema(
+ *     schema="Organization",
+ *     type="object",
+ *     title="Организация",
+ *     @OA\Property(property="id", type="integer", example=1),
+ *     @OA\Property(property="name", type="string", example="ООО Рога и Копыта"),
+ *     @OA\Property(property="phones", type="array", @OA\Items(type="string")),
+ *     @OA\Property(property="building_id", type="integer", example=3)
+ * )
+ */
 class Organization extends Model
 {
     protected $fillable = [

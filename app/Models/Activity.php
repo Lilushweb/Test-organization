@@ -28,4 +28,16 @@ class Activity extends Model
     {
         return $this->belongsToMany(Organization::class, 'organization_activity');
     }
+
+    /**
+     * Рекурсивно получить все дочерние id
+     */
+    public function allChildrenIds(): array
+    {
+        $ids = $this->children->pluck('id')->toArray();
+        foreach ($this->children as $child) {
+            $ids = array_merge($ids, $child->allChildrenIds());
+        }
+        return $ids;
+    }
 }
