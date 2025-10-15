@@ -22,4 +22,11 @@ interface OrganizationRepositoryInterface
      * @return Collection<Organization> Коллекция моделей Organization
      */
     public function getOrgByAction(int $activityId): Collection;
+    /**
+     * Поиск организаций по частичному совпадению имени
+     *
+     * @param string $name
+     * @return Collection<Organization>
+     */
+    public function searchByName(string $name): Collection;
 }

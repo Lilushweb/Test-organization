@@ -20,4 +20,8 @@ class OrganizationRepository implements OrganizationRepositoryInterface
             $query->where('activities.id', $activityId);
         })->get();
     }
+    public function searchByName(string $name): Collection
+    {
+        return Organization::where('name', 'ILIKE', "%{$name}%")->get();
+    }
 }
