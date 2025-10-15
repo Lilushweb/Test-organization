@@ -11,6 +11,11 @@ class Organization extends Model
     protected $fillable = [
         'name',
         'parent_id',
+        'phones',
+    ];
+
+    protected $casts = [
+        'phones' => 'array',
     ];
 
     public function building(): BelongsTo

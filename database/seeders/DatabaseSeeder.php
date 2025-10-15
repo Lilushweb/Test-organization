@@ -19,7 +19,13 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'email' => 'test_'.uniqid().'@example.com',
+        ]);
+
+        $this->call([
+            BuildingSeeder::class,
+            ActivitySeeder::class,
+            OrganizationSeeder::class,
         ]);
     }
 }

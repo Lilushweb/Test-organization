@@ -13,7 +13,7 @@ class OrganizationSeeder extends Seeder
     public function run(): void
     {
         $faker = Faker::create('ru_RU');
-        $count = (int) ($this->command->option('count') ?? 10);
+        $count = 20;
 
         $buildings = Building::all();
         $activityIds = Activity::pluck('id')->toArray();
