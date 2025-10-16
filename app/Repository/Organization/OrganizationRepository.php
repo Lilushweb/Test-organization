@@ -41,16 +41,25 @@ class OrganizationRepository implements OrganizationRepositoryInterface
 
     public function getOrganizationsInRadius(float $lat, float $lng, float $radius): Collection
     {
-        return Organization::select('organizations.*', 'buildings.latitude', 'buildings.longitude')
+        return Organization::query()
             ->join('buildings', 'organizations.building_id', '=', 'buildings.id')
+            ->select('organizations.*', 'buildings.latitude', 'buildings.longitude')
             ->selectRaw("(6371 * acos(
-                cos(radians(?)) *
-                cos(radians(buildings.latitude)) *
-                cos(radians(buildings.longitude) - radians(?)) +
-                sin(radians(?)) *
-                sin(radians(buildings.latitude))
-            )) AS distance", [$lat, $lng, $lat])
-            ->having('distance', '<=', $radius)
+            cos(radians(?)) *
+            cos(radians(buildings.latitude)) *
+            cos(radians(buildings.longitude) - radians(?)) +
+            sin(radians(?)) *
+            sin(radians(buildings.latitude))
+        )) AS distance", [$lat, $lng, $lat])
+            ->whereNotNull('buildings.latitude')
+            ->whereNotNull('buildings.longitude')
+            ->whereRaw("(6371 * acos(
+            cos(radians(?)) *
+            cos(radians(buildings.latitude)) *
+            cos(radians(buildings.longitude) - radians(?)) +
+            sin(radians(?)) *
+            sin(radians(buildings.latitude))
+        )) <= ?", [$lat, $lng, $lat, $radius])
             ->orderBy('distance')
             ->get();
     }

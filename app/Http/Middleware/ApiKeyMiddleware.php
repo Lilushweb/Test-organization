@@ -15,13 +15,13 @@ class ApiKeyMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $apiKey = $request->header('X-API-KEY');
-        $validApiKey = env('API_KEY');
+        $apiKey = $request->header('x-api-key');
+        $validApiKey = env('APP_KEY');
 
         if(!$apiKey || $apiKey !== $validApiKey){
             return response()->json([
                 'status' => Response::HTTP_UNAUTHORIZED,
-                'message' => 'message' => 'Unauthorized',
+                'message' => 'Unauthorized',
             ], Response::HTTP_UNAUTHORIZED);
         }
 

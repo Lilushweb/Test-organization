@@ -25,6 +25,6 @@ class ForceJsonResponse
         return response()->json([
             'status' => Response::HTTP_OK,
             'data' => $response->getContent(),
-        ])
+        ]);
     }
 }
